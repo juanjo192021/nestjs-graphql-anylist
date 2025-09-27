@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:14.3
+    restart: unless-stopped
+    ports:
+      - "${DB_PORT}:5432"
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    # Container name es para facilitar la identificación del contenedor
+    container_name: anylistDB
+    volumes:
+      # Persistencia de datos
+      # En mi proyecto se creará una carpeta llamada postgres en el mismo nivel que el docker-compose.yml
+      # y tendrá los datos de la base de datos que se guardan en el var/lib/postgresql/data del contenedor
+      - ./postgres:/var/lib/postgresql/data
