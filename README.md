@@ -33,4 +33,9 @@ yarn add apollo-server-core
 yarn add @nestjs/typeorm typeorm pg
 yarn add @nestjs/config
 yarn add class-validator class-transformer
+yarn add bcrypt 
+yarn add -D @types/bcrypt
+yarn add @nestjs/passport passport
+yarn add @nestjs/jwt passport-jwt
+yarn add -D @types/passport-jwt
 ```
