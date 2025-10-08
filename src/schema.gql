@@ -69,6 +69,9 @@ type Mutation {
   createItem(createItemInput: CreateItemInput!): Item!
   updateItem(updateItemInput: UpdateItemInput!): Item!
   removeItem(id: ID!): Item!
+
+  """Execute the seed process"""
+  executeSeed: Boolean!
 }
 
 input SignupInput {

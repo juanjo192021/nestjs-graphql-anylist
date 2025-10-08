@@ -16,5 +16,5 @@ export class CreateItemInput {
   @Field(() => String, { nullable: true })
   @IsString()
   @IsOptional()
-  quantityUnits?: string;
+  quantityUnits?: string; // g, ml, kg, tsp
 }
