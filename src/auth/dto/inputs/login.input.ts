@@ -1,5 +1,5 @@
 import { Field, InputType } from '@nestjs/graphql';
-import { IsEmail } from 'class-validator';
+import { IsEmail, IsString } from 'class-validator';
 
 @InputType()
 export class LoginInput {
@@ -8,6 +8,6 @@ export class LoginInput {
   email: string;
 
   @Field( () => String, { nullable: false } )
-  @IsEmail()
+  @IsString()
   password: string;
 }

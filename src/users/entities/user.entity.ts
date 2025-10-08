@@ -1,10 +1,9 @@
 import { ObjectType, Field, Int } from '@nestjs/graphql';
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity({ name: 'users' })
 @ObjectType()
 export class User {
-
   @PrimaryGeneratedColumn('uuid')
   @Field(() => String, { description: 'ID of the User' })
   id: string;
@@ -30,4 +29,16 @@ export class User {
   isActive: boolean;
 
   //TODO: relaciones y otras cosas
+
+  // Columna que llama al mismo usuario nuevamente
+  @ManyToOne(() => User, (user) => user.lastUpdateBy, {
+    nullable: true,
+    lazy: true, // para que la relación se cargue solo cuando se solicite
+  })
+  @JoinColumn({ name: 'last_update_by' })
+  @Field(() => User, {
+    nullable: true,
+    description: 'Last user who updated this user',
+  })
+  lastUpdateBy?: User;
 }
