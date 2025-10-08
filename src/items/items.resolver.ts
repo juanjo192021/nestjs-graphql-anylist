@@ -7,6 +7,7 @@ import { Item } from './entities/item.entity';
 import { ItemsService } from './items.service';
 import { JwtAuthGuard } from './../auth/guards/jwt-auth.guard';
 import { User } from './../users/entities/user.entity';
+import { PaginationArgs, SearchArgs } from './../common/dto/args';
 
 @Resolver(() => Item)
 @UseGuards(JwtAuthGuard)
@@ -23,14 +24,18 @@ export class ItemsResolver {
   }
 
   @Query(() => [Item], { name: 'items' })
-  async findAll(@CurrentUser() user: User): Promise<Item[]> {
-    return this.itemsService.findAll(user);
+  async findAll(
+    @CurrentUser() user: User,
+    @Args() paginationArgs: PaginationArgs,
+    @Args() searchArgs: SearchArgs,
+  ): Promise<Item[]> {
+    return this.itemsService.findAll(user, paginationArgs, searchArgs);
   }
 
   @Query(() => Item, { name: 'item' })
   async findOne(
     @Args('id', { type: () => ID }, ParseUUIDPipe) id: string,
-    @CurrentUser() user: User
+    @CurrentUser() user: User,
   ): Promise<Item> {
     return this.itemsService.findOne(id, user);
   }
@@ -38,7 +43,7 @@ export class ItemsResolver {
   @Mutation(() => Item)
   async updateItem(
     @Args('updateItemInput') updateItemInput: UpdateItemInput,
-    @CurrentUser() user: User
+    @CurrentUser() user: User,
   ): Promise<Item> {
     return this.itemsService.update(updateItemInput.id, updateItemInput, user);
   }
@@ -46,7 +51,7 @@ export class ItemsResolver {
   @Mutation(() => Item)
   async removeItem(
     @Args('id', { type: () => ID }, ParseUUIDPipe) id: string,
-    @CurrentUser() user: User
+    @CurrentUser() user: User,
   ): Promise<Item> {
     return this.itemsService.remove(id, user);
   }

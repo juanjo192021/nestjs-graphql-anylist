@@ -1,9 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateItemInput, UpdateItemInput } from './dto/inputs';
 import { Item } from './entities/item.entity';
-import { Repository } from 'typeorm';
+import { Like, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './../users/entities/user.entity';
+import { PaginationArgs, SearchArgs } from '../common/dto/args';
 
 @Injectable()
 export class ItemsService {
@@ -23,15 +24,32 @@ export class ItemsService {
     return await this.itemsRepository.save(item);
   }
 
-  async findAll(user: User): Promise<Item[]> {
+  async findAll(user: User, paginationArgs: PaginationArgs, searchArgs: SearchArgs): Promise<Item[]> {
+    
+    const { limit, offset } = paginationArgs;
+    const { search } = searchArgs;
+
     // select * from items where userId = user.id
-    return await this.itemsRepository.find({
-      where: {
-        user: {
-          id: user.id,
-        },
-      },
-    });
+    // return await this.itemsRepository.find({
+    //   where: {
+    //     user: {
+    //       id: user.id,
+    //     },
+    //     name: Like(`%${search?.toLowerCase() || ''}%`), // select * from items where name like '%search%'
+    //   },
+    //   take: limit,
+    //   skip: offset,
+    // });
+    const queryBuilder = this.itemsRepository.createQueryBuilder('item')
+      .take(limit)
+      .skip(offset)
+      .where('item.userId = :userId', { userId: user.id });
+
+    if (search){
+      queryBuilder.andWhere('LOWER(item.name) like :name', { name: `%${search?.toLowerCase() || ''}%` });
+    }
+
+    return await queryBuilder.getMany();
   }
 
   async findOne(id: string, user: User): Promise<Item> {
