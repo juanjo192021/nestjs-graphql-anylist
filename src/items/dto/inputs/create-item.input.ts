@@ -9,9 +9,9 @@ export class CreateItemInput {
   @IsString()
   name: string;
 
-  @Field(() => Float, { nullable: false })
-  @IsPositive()
-  quantity: number;
+  // @Field(() => Float, { nullable: false })
+  // @IsPositive()
+  // quantity: number;
 
   @Field(() => String, { nullable: true })
   @IsString()

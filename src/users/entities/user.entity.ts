@@ -1,6 +1,16 @@
-import { ObjectType, Field, Int } from '@nestjs/graphql';
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
+import { ObjectType, Field } from '@nestjs/graphql';
+
+import { Item } from './../../items/entities/item.entity';
+  
 @Entity({ name: 'users' })
 @ObjectType()
 export class User {
@@ -41,4 +51,8 @@ export class User {
     description: 'Last user who updated this user',
   })
   lastUpdateBy?: User;
+
+  @OneToMany(() => Item, (item) => item.user, { lazy: true })
+  @Field(() => [Item], { description: 'List of items owned by the user' })
+  items: Item[];
 }
