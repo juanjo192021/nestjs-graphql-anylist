@@ -10,6 +10,8 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { UpdateUserInput } from './dto/inputs';
 import { ValidRoles } from '../auth/enums/valid-roles.enum';
 import { ValidRolesArgs } from './dto/args/roles.arg';
+import { Item } from 'src/items/entities/item.entity';
+import { PaginationArgs, SearchArgs } from './../common/dto/args';
 
 @Resolver(() => User)
 @UseGuards(JwtAuthGuard)
@@ -54,8 +56,13 @@ export class UsersResolver {
   }
 
   // ResolveField sirve para resolver campos que no están directamente en la entidad
-  @ResolveField(() => Int, { name: 'itemCount' })
-  async itemCount(@Parent() user: User): Promise<number> {
-    return this.itemsService.itemCountByUser(user);
+  @ResolveField(() => [Item], { name: 'items' })
+  async getItemsByUser(
+    @CurrentUser([ValidRoles.admin]) adminUser: User,
+    @Parent() user: User,
+    @Args() paginationArgs: PaginationArgs,
+    @Args() searchArgs: SearchArgs,
+  ): Promise<Item[]> {
+    return this.itemsService.findAll(user, paginationArgs, searchArgs);
   }
 }

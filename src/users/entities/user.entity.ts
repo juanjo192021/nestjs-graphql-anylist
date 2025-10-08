@@ -53,6 +53,6 @@ export class User {
   lastUpdateBy?: User;
 
   @OneToMany(() => Item, (item) => item.user, { lazy: true })
-  @Field(() => [Item], { description: 'List of items owned by the user' })
+  //@Field(() => [Item], { description: 'List of items owned by the user' })
   items: Item[];
 }
