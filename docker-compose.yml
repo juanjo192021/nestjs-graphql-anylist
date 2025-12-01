@@ -9,9 +9,11 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
     # Container name es para facilitar la identificación del contenedor
-    container_name: anylistDB
+    container_name: anylist-db
     volumes:
       # Persistencia de datos
       # En mi proyecto se creará una carpeta llamada postgres en el mismo nivel que el docker-compose.yml
       # y tendrá los datos de la base de datos que se guardan en el var/lib/postgresql/data del contenedor
-      - ./postgres:/var/lib/postgresql/data
+      - data-anylist-db:/var/lib/postgresql/data
+volumes:
+  data-anylist-db:

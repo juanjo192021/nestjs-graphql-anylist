@@ -1,25 +1,31 @@
 export const SEED_USERS = [
     {
-        fullName: 'Fernando Herrera',
-        email: 'fernando@google.com',
+        fullName: 'Juan Jose Pérez Lazarte',
+        email: 'juan@google.com',
         password: '123456',
         roles: ['admin','superUser','user'],
         isActive: true
     },
     {
-        fullName: 'Melissa Flores',
-        email: 'melissa@google.com',
+        fullName: 'Michito GRR',
+        email: 'michito@google.com',
         password: '123456',
         roles: ['user'],
         isActive: true
     },
     {
-        fullName: 'Hernando Vallejo',
-        email: 'hernando@google.com',
+        fullName: 'Woody Alberto',
+        email: 'woody@google.com',
         password: '123456',
         roles: ['user'],
         isActive: false
     },
+]
+
+export const SEED_LISTS = [
+    { name: "Supermercado" },
+    { name: "Diario" },
+    { name: "Fin de semana"},
 ]
 
 export const SEED_ITEMS = [

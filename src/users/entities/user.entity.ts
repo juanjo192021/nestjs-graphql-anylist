@@ -10,6 +10,7 @@ import {
 import { ObjectType, Field } from '@nestjs/graphql';
 
 import { Item } from './../../items/entities/item.entity';
+import { List } from './../../lists/entities/list.entity';
   
 @Entity({ name: 'users' })
 @ObjectType()
@@ -55,4 +56,8 @@ export class User {
   @OneToMany(() => Item, (item) => item.user, { lazy: true })
   //@Field(() => [Item], { description: 'List of items owned by the user' })
   items: Item[];
+
+  @OneToMany(() => List, (list) => list.user)
+  @Field(() => [List], { description: 'List of lists owned by the user' })
+  lists: List[];
 }

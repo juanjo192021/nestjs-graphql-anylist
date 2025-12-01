@@ -3,12 +3,14 @@ import {
   Entity,
   Index,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 
 import { ObjectType, Field, ID } from '@nestjs/graphql';
 
 import { User } from './../../users/entities/user.entity';
+import { ListItem } from 'src/list-item/entities/list-item.entity';
 
 @Entity({ name: 'items' })
 @ObjectType()
@@ -44,4 +46,12 @@ export class Item {
     description: 'The user who owns this item',
   })
   user: User;
+
+  @Field(() => [ListItem], { description: 'Items in the List' })
+  @OneToMany(() => ListItem, (listItem) => listItem.list, {
+    nullable: false,
+    lazy: true,
+  })
+  // La relación es de uno a muchos, ya que un Item puede tener muchos ListItem
+  listItem: ListItem[];
 }

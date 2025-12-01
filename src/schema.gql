@@ -2,6 +2,38 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type ListItem {
+  """ID of the ListItem"""
+  id: ID!
+
+  """Quantity of the ListItem"""
+  quantity: Float!
+
+  """Completion status of the ListItem"""
+  completed: Boolean!
+
+  """List to which the item belongs"""
+  list: List!
+
+  """Item associated with the ListItem"""
+  item: Item!
+}
+
+type List {
+  """ID of the List"""
+  id: ID!
+
+  """Name of the List"""
+  name: String!
+
+  """User who owns the List"""
+  user: User!
+
+  """Items in the List"""
+  listItem: [ListItem!]!
+  items(offset: Float = 0, limit: Float = 10, search: String): [ListItem!]!
+}
+
 type User {
   """ID of the User"""
   id: String!
@@ -20,10 +52,10 @@ type User {
 
   """Last user who updated this user"""
   lastUpdateBy: User
-
-  """List of items owned by the user"""
-  items: [Item!]!
+  lists(offset: Float = 0, limit: Float = 10, search: String): [List!]!
   itemCount: Int!
+  items(offset: Float = 0, limit: Float = 10, search: String): [Item!]!
+  listCount: Int!
 }
 
 type Item {
@@ -33,6 +65,9 @@ type Item {
 
   """The user who owns this item"""
   user: User!
+
+  """Items in the List"""
+  listItem: [ListItem!]!
 }
 
 type AuthResponse {
@@ -50,8 +85,11 @@ type Query {
     roles: [ValidRoles!]
   ): [User!]!
   user(id: ID!): User!
-  items: [Item!]!
+  items(offset: Float = 0, limit: Float = 10, search: String): [Item!]!
   item(id: ID!): Item!
+  lists(offset: Float = 0, limit: Float = 10, search: String): [List!]!
+  list(id: ID!): List!
+  listItem(id: String!): ListItem!
 }
 
 """Roles of the users in the system"""
@@ -69,6 +107,11 @@ type Mutation {
   createItem(createItemInput: CreateItemInput!): Item!
   updateItem(updateItemInput: UpdateItemInput!): Item!
   removeItem(id: ID!): Item!
+  createList(createListInput: CreateListInput!): List!
+  updateList(updateListInput: UpdateListInput!): List!
+  removeList(id: ID!): List!
+  createListItem(createListItemInput: CreateListItemInput!): ListItem!
+  updateListItem(updateListItemInput: UpdateListItemInput!): ListItem!
 
   """Execute the seed process"""
   executeSeed: Boolean!
@@ -107,5 +150,47 @@ input CreateItemInput {
 input UpdateItemInput {
   name: String
   quantityUnits: String
+  id: ID!
+}
+
+input CreateListInput {
+  """Name of the List"""
+  name: String!
+}
+
+input UpdateListInput {
+  """Name of the List"""
+  name: String
+
+  """ID of the List"""
+  id: ID!
+}
+
+input CreateListItemInput {
+  """Quantity of the ListItem"""
+  quantity: Float = 0
+
+  """Completion status of the ListItem"""
+  completed: Boolean = false
+
+  """ID of the List to which the item belongs"""
+  listId: ID!
+
+  """ID of the Item associated with the ListItem"""
+  itemId: ID!
+}
+
+input UpdateListItemInput {
+  """Quantity of the ListItem"""
+  quantity: Float = 0
+
+  """Completion status of the ListItem"""
+  completed: Boolean = false
+
+  """ID of the List to which the item belongs"""
+  listId: ID
+
+  """ID of the Item associated with the ListItem"""
+  itemId: ID
   id: ID!
 }
